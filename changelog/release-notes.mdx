@@ -6,6 +6,47 @@ noindex: true
 mode: center
 ---
 
+<Update label="November 30 2026" description="v1.28.1">
+
+## What's new in v1.28.1
+
+🚀 Updates & Improvements
+
+### 🤖 AI Models & Voice
+
+- **Caller's name for assistants** — On inbound calls, the caller ID name sent by the carrier is available to assistants as `{{customer.caller_id_name}}` and helps transcription get the caller's name right. It's empty for outbound and anonymous calls; on Twilio numbers it needs Caller Name Lookup turned on.
+
+---
+
+### 🎙️ Voice, TTS & Telephony
+
+- **Max Call Duration message** — Choose what the assistant says when Max Call Duration ends a call, per assistant (Advanced tab) or per call, with dynamic variables. The default line is now "We've reached the time limit for this call. Thank you for your time. Goodbye."
+- **Transfers** — On Telnyx transfers the agent sees the caller's name, and anonymous callers stay anonymous. Twilio warm transfers stop the recording stream cleanly.
+
+---
+
+### 🔄 Workflows
+
+- **Pause any run** — Editor, API and simulation runs can now be paused and resumed like background runs. Closing the editor while a run waits hands it off, and you can continue it later from Execution History.
+- **Control and ECS nodes for everyone** — Pause workflow, Wait, Wait for signal, Terminate workflow and Run ECS task nodes are available to all workflow authors. For Run ECS task, your AWS role must allow `sts:AssumeRole` and `sts:TagSession` with your connection's external ID.
+- **Simulations list** — Each simulation shows its latest run with progress and Pause, Resume and Stop, and the evaluation summary opens on the latest run.
+- **Accurate run times** — Runs and simulations that haven't ended show no end time, and runs cancelled while paused show when they really ended.
+- **Clearer messages** — Run-control toasts say what actually happened, LLM config imports say why they were refused, and restored conversations no longer show internal routing notes.
+
+---
+
+### 📊 Dashboard
+
+- **Cost Analysis** — DND and Callback costs are shown on their own lines.
+
+---
+
+### 🧩 Integrations & EHR
+
+- **eCW cancelled appointments** — Appointments cancelled in eCW are no longer read out to callers as upcoming.
+
+</Update>
+
 <Update label="November 25 2026" description="v1.28.0">
 
 ## What's new in v1.28.0
