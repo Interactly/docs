@@ -6,6 +6,67 @@ noindex: true
 mode: center
 ---
 
+<Update label="December 14 2026" description="v1.28.5">
+
+## What's new in v1.28.5
+
+🚀 Updates & Improvements (includes v1.28.0 to v1.28.4)
+
+### 🤖 AI Models & Voice
+
+- **gpt-live-1.1** — Assistants can use gpt-live-1.1 as a Live (realtime) model.
+- **Gemini Live improvements** — Callers can cut off a Gemini Live assistant by speaking. Stalled turns and route lines that were never spoken are recovered, and call setup, tool handling and caller audio are more robust.
+- **Fewer failed replies** — A say node retries its model call once when the provider has a temporary error, and an LLM node stops speaking as soon as the caller interrupts it.
+- **Who speaks first** — Workflow assistants explain who speaks first, and the opening line is protected from interruptions.
+
+---
+
+### 🎙️ Voice, TTS & Telephony
+
+- **Caller name (CNAM)** — Turn on caller-name lookup for Twilio and Telnyx numbers. The assistant and speech hints get the caller's name, and on Telnyx transfers the agent sees the caller's name instead of the number.
+- **Cartesia Spanish voices** — New Spanish voices from Cartesia, with Fernanda as the default.
+- **Call reliability** — If speech recognition keeps failing, the call now ends cleanly. Calls fall back from MVNS without losing audio when it lags, closes or never connects. TTS settings are kept per vendor when the vendor is switched mid-call.
+- **Opening and closing lines** — On realtime workflow calls, the opening line plays in full before the call goes on, and you can choose whether callers may interrupt it. Calls hang up only after the closing line has played.
+- **Call handling** — A queued or ringing call can be ended without an error. Deepgram voices no longer stall on calls with background sound, and Twilio warm transfers stop their recording stream correctly.
+
+---
+
+### 🔄 Workflows
+
+- **Wait lines while a tool runs** — Callers hear short fixed updates instead of silence while a tool runs, with an optional silent hold. Off by default.
+- **Pause and resume runs** — Scheduled, background and re-run workflow runs can be paused and resumed by a person, with an optional reason. The run shows who paused or resumed it, and a new `workflow_run_resumed` webhook event fires on resume.
+- **Pauses panel** — See a run's open pauses first with relative deadlines, approve them all at once, and send a signal to a waiting pause. Closed pauses are shown correctly on runs of any length.
+- **Run list and run view** — Paused runs get their own colour and status chip, with a needs-attention filter. The Run By column shows people's names, and runs show no end time until they have ended.
+- **Clearer feedback** — When a save or run action is refused, the editor shows the reason. Run-control messages say what actually happened, and a refused LLM config import shows why.
+
+---
+
+### 📣 Campaigns
+
+- **Reliable dispatch** — Each call is dialed once and only inside the campaign's call window. Dispatch stops when a campaign is paused, and parallel campaigns share dialing fairly.
+- **Concurrency and scheduling** — Only campaigns with active calls count toward the concurrent call limit. Campaigns scheduled at the same time no longer fail.
+- **Clearer results** — Failed dials record the real reason, and a patient asking for a callback is no longer treated as Do Not Disturb. Max Retries and Max Per Day can be set to 1 again.
+
+---
+
+### 📊 Dashboard
+
+- **Viewer role** — Admins can give team members a read-only Viewer role. Viewers can see call logs, integrations and knowledge bases but can't change anything.
+- **Tighter role checks** — Editing workflows, runs, knowledge bases and outcome mappings needs Developer access or higher. Users can't change their own role, and a team can't be left without an admin.
+- **API keys** — The API keys list shows who created each key and whether it still works with its original access.
+- **Cost Analysis** — Do Not Disturb and Call Back costs are now shown. Contact DND entries show when they were created.
+- **Conversations** — Conversation info shows campaign details, and `{{customer.caller_id_name}}` is available as a prompt variable.
+- **Appointments** — The customer dashboard's appointments page has status tabs with counts. Appointments booked on a call link to that conversation, and started appointments stay in past appointments when the patient hasn't arrived.
+
+---
+
+### 🧩 Integrations & EHR
+
+- **Integration credentials** — Integrations show whether credentials are set but never show their values. Saving with a credential field left blank keeps the stored value.
+- **Patient verification** — The scheduling portal shows a masked destination for verification codes and checks patient details after verification.
+
+</Update>
+
 <Update label="November 25 2026" description="v1.27.2">
 
 ## What's new in v1.27.2
