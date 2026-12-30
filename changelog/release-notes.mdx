@@ -6,6 +6,53 @@ noindex: true
 mode: center
 ---
 
+<Update label="December 30 2026" description="v1.30.0">
+
+## What's new in v1.30.0
+
+🚀 Updates & Improvements
+
+### 🤖 AI Models & Voice
+
+- **Keep talking through tools** — Assistants can keep the conversation going while a workflow tool runs, play hold while they wait, and tell realtime models the tool is still working. Tools can also be set to send without waiting for the result.
+- **Smoother interruptions** — Tool results are kept when the caller interrupts, and each tool can carry its own interruption policy.
+- **Full replies** — GPT-Live no longer cuts off long set lines, and realtime replies play in full when background sound is on. Background sound comes back after a volume change.
+- **Realtime model menus** — Provider menus offer only realtime models that are ready to use.
+
+---
+
+### 🎙️ Voice, TTS & Telephony
+
+- **Hold music** — The next message replaces the opening hold music.
+- **Recordings** — Telnyx forwarded-call recordings are no longer cut short, and their transcript roles are correct.
+- **Pre-call SMS** — A slow SMS send no longer shows as not sent.
+
+---
+
+### 🔄 Workflows
+
+- **Cost and usage detail** — The call cost breakdown includes post-call transcription and failed analysis steps. The Analysis tab links to its workflow run, and run token usage shows cached tokens.
+- **Tools** — A tool endpoint keeps its own query string when arguments are sent, and several saved tools of one function each keep their own settings. Saving an assistant shows the reason when it fails.
+- **Emily copilot** — Revisit past copilot conversations, give feedback on answers, and see cited sources grouped by turn.
+
+---
+
+### 📊 Dashboard
+
+- **Insurance reminder tracking** — The customer dashboard has a tab that tracks insurance-reminder appointments, with a summary and per-appointment details.
+- **Documents limits** — Teams have a document storage quota and a daily upload limit, and the limit message is shown clearly when reached.
+
+---
+
+### 🧩 Integrations & EHR
+
+- **Visit-reason search** — Patients can find their visit reason by typing everyday words in English or Spanish, with typo tolerance and suggestions, and "My reason isn't listed" in their language.
+- **Self-pay on insurance links** — Insurance reminder links offer Self Pay by default, including links sent again by the batch API, and new patients no longer fail the batch sync.
+- **eCW appointments** — Visit reasons from the upstream reason code, slots kept on updates, and the self-pay reason saved for new-patient bookings.
+- **Access** — Users with the User role can read appointment and patient statistics.
+
+</Update>
+
 <Update label="November 25 2026" description="v1.28.0">
 
 ## What's new in v1.28.0
